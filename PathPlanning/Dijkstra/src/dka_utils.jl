@@ -174,13 +174,21 @@ end
 
 function FindNewNode(dka::DKASearcher, current_node::DKANode)
     cur_idx = Encode(dka, current_node.position)
-    directions = [(-1,0),(-1,-1), (-1,-1), (1,-1), (1,0),(1,1), (0,-1), (1,-1), (0,1)]
+    directions = [(-1,0), (1,0), (0,-1), (0,1), (-1,-1), (-1,1), (1,-1), (1,1)]   # 8-connected grid
     # directions = [(-1,0),(1,0),(0,-1), (0,1)]
     for direction in directions
         new_position = [ Int64(current_node.position[1] + direction[1]), Int64(current_node.position[2] + direction[2])]
 
         neighbor_idx = Encode(dka, new_position)
         need_update = false
+
+        # A diagonal step is allowed only if both straight neighbors it passes between are free,
+        # so that the step cannot cut across the corner of an obstacle
+        if direction[1] != 0 && direction[2] != 0 &&
+            !(checkPositionValidity(dka, [current_node.position[1] + direction[1], current_node.position[2]]) &&
+              checkPositionValidity(dka, [current_node.position[1], current_node.position[2] + direction[2]]))
+            continue
+        end
 
         if checkPositionValidity(dka, new_position)
             if neighbor_idx == 0
