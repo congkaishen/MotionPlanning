@@ -26,6 +26,15 @@ function ShiftInitialCondition(MPPI::MPPISearcher, X0)
 	return nothing
 end
 
+# Warm start: after u_0 has been sent for one step, shift the control sequence by one step,
+# u_{k-1} <- u_k for k = 1, ..., N-1, and initialize the last entry by repeating its previous value.
+function ShiftNominalControl(Control)
+	Shifted = similar(Control)
+	Shifted[1:end-1, :] = Control[2:end, :]
+	Shifted[end, :] = Control[end, :]
+	return Shifted
+end
+
 
 
 function TrajectoryRollout(MPPI::MPPISearcher, ctrl_list)
@@ -57,22 +66,6 @@ function TrajectoryRollout(MPPI::MPPISearcher, ctrl_list)
 end
 
 
-function Rungekutta1(MPPI::MPPISearcher, x,c,dt)
-	dynamics_info1 = VehicleDynamics(x,c)
-	k1 = dynamics_info1[1]
-	k2 = VehicleDynamics(x+k1*dt,c)[1]
-	constraint_value = dynamics_info1[2]
-	p_cost = dynamics_info1[3]
-
-	if constraint_value <= 1
-		cons = 1
-	else
-		cons = 0
-		p_cost = (constraint_value - 1) * MPPI.s.SlackPenalty * 10		
-	end
-	return (x + dt* k2, cons, p_cost)
-end
-
 function Rungekutta2(MPPI::MPPISearcher, x,c,dt)
 	dynamics_info1 = VehicleDynamics(x,c)
 	k1 = dynamics_info1[1]
@@ -89,26 +82,6 @@ function Rungekutta2(MPPI::MPPISearcher, x,c,dt)
 	return (x + dt* (k1 + k2) / 2, cons, p_cost)
 end
 
-
-function Rungekutta4(MPPI::MPPISearcher, x,c,dt)
-	dynamics_info1 = VehicleDynamics(x,c)
-	k1 = dynamics_info1[1]
-	k2 = VehicleDynamics(x+k1*dt/2,c)[1]
-	k3 = VehicleDynamics(x+k2*dt/2,c)[1]
-	k4 = VehicleDynamics(x+k3*dt,c)[1]
-
-
-	constraint_value = dynamics_info1[2]
-	p_cost = dynamics_info1[]
-
-	if constraint_value <= 1
-		cons = 1
-	else
-		cons = 0
-		p_cost = (constraint_value - 1) * MPPI.s.SlackPenalty * 10		
-	end
-	return (x + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4), cons, p_cost)
-end
 
 function TerminalCostEvaluation(MPPI::MPPISearcher, states)
 	cost_value =  (states[1] - MPPI.s.goal[1])^2 + (states[2] - MPPI.s.goal[2])^2
@@ -194,7 +167,7 @@ function MPPIPlan(MPPI::MPPISearcher)
 	MPPI.r.Control = RolloutInfo[2]
 	MPPI.r.Feasibility = RolloutInfo[3] == true ? :Feasible : :InFeasible
 	MPPI.r.cost = RolloutInfo[4]
-	MPPI.r.RolloutCount = RolloutCount
+	MPPI.r.RolloutCount = RolloutCount - 1   # RolloutCount is the index of the next rollout
 	MPPI.r.FeasibleTrajCount = FeasibilityCount
 	t3 = time()
 	MPPI.r.time = t3 - t1
