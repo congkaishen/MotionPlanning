@@ -4,7 +4,7 @@ include("src/tracker_utils.jl")
 ############ The main begins from here ############ 
 
 # You can set plan_path to be false, so that you can just focus on tracking
-# BUT!!!, you have to set it as true in the first run to get a reference path to play with
+# BUT!!! you have to set it to true in the first run to get a reference path to play with
 plan_path = true
 tr_draw_fig = true
 tr_make_gif = true
@@ -38,9 +38,9 @@ end
 
 
 cd(@__DIR__)
-############ Assume the main has already run, you have the hybrid_astar planned ############ 
+############ Assumes that main_hybrid_astar.jl has already run, so hybrid_astar holds the planned path ############ 
 refined_length = LinRange(0, hybrid_astar.r.tol_length, 1000)
-# in hybrid A* speed is assumed to be normalized to 1
+# in hybrid A*, speed is assumed to be normalized to 1
 x_ref = hybrid_astar.r.x_interp(refined_length)
 y_ref = hybrid_astar.r.y_interp(refined_length)
 ψ_ref = hybrid_astar.r.ψ_interp(refined_length)
@@ -49,18 +49,18 @@ ref_pts = [x_ref y_ref]
 
 veh_length = vehicle_size[1]
 veh_width = vehicle_size[2]
-max_sa = max_δf + 0.1 # let the maximum steering a little bit larger than the planner(or do the opposite in planning for the safety margin)
+max_sa = max_δf + 0.1 # make the maximum steering angle a little larger than the planner's (or do the opposite in planning for a safety margin)
 veh_param = [veh_length, veh_width, max_sa]
 
 
-############ Tune for feedback PI controller ############ 
+############ Tuning of the feedback PI controller ############ 
 look_ahead_dist = 1.0
 p_gain = 10
 i_gain = 0.1
 # p_gain = 0
 # i_gain = 0
 
-############ Variable for simulation, DON'T CHANGE IT ############ 
+############ Variables for simulation, DON'T CHANGE THEM ############ 
 cur_states = starting_real
 states_his = cur_states
 

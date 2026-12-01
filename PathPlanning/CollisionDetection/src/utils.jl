@@ -12,7 +12,7 @@ function PlotWall(h, pts)
 end
 
 function GetRectanglePts(block)
-    # block is 5 element vector: x,y,ψ,l,w
+    # block is a 5-element vector: x,y,ψ,l,w (l and w are HALF the length and width)
     # order is UpLeft, LowerLeft, LowerRight, UpperRight, back to UpLeft
     ox = block[1]
     oy = block[2]
@@ -35,7 +35,8 @@ end
 
 
 function SeparatingAxisTheorem(pts_base, pts_other)
-    # false means collision
+    # Tests the edge normals of pts_base only.
+    # true means one of these normals is a separating axis (the polygons do not overlap)
     for bg_idx = 1:1:(size(pts_base, 2) - 1)
 
         bg_pt = pts_base[:, bg_idx]
@@ -44,7 +45,7 @@ function SeparatingAxisTheorem(pts_base, pts_other)
         base_vec = ed_pt - bg_pt
 
         normal_vec = [-base_vec[2]; base_vec[1]]
-        
+
         base_dps = transpose(pts_base .- bg_pt)*normal_vec
         other_dps = transpose(pts_other .- bg_pt)*normal_vec
 
@@ -53,7 +54,7 @@ function SeparatingAxisTheorem(pts_base, pts_other)
 
         min_other = minimum(other_dps)
         max_other = maximum(other_dps)
-        
+
         if ((max_other <= min_base) || (max_base <= min_other))
             return true
         end
@@ -62,13 +63,8 @@ function SeparatingAxisTheorem(pts_base, pts_other)
 end
 
 function ConvexCollision(pts1, pts2)
-    if SeparatingAxisTheorem(pts1, pts2)
-        if SeparatingAxisTheorem(pts2, pts1)
-            return true
-        else
-            return false
-        end
-    else
-        return false
-    end
+    # true means NO collision.
+    # By the separating axis theorem, two convex polygons are disjoint if an edge normal of
+    # EITHER polygon separates them, so it is enough for one of the two tests to succeed.
+    return SeparatingAxisTheorem(pts1, pts2) || SeparatingAxisTheorem(pts2, pts1)
 end

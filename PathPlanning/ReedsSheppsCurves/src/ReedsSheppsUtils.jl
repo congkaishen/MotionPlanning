@@ -1,4 +1,4 @@
-#This is enlighted by youtube: Coding a Reeds-Shepp Car Optimal Path Planner
+# This is inspired by the YouTube video: Coding a Reeds-Shepp Car Optimal Path Planner
 function changeBasis(init_st, termi_st, minR)
     ψ0 = init_st[3]
     ψg = termi_st[3]
@@ -54,7 +54,7 @@ function path1(states)
     v = modπ(ψ - t)
     cost = abs(t)+abs(u)+abs(v)
     travel = [t,u,v]
-    steer = [1,0,1] #1 means left, 0 mean straight, -1 mean right
+    steer = [1,0,1] #1 means left, 0 means straight, -1 means right
     gear = [1,1,1]
     cmds = [travel gear steer]
     if (t<0) || (v<0) || (u<0)
@@ -75,7 +75,7 @@ function path2(states)
         v = modπ(t-ψ)
         cost = abs(t)+abs(u)+abs(v)
         travel = [t,u,v]
-        steer = [1,0,-1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,0,-1] #1 means left, 0 means straight, -1 means right
         gear = [1,1,1]
         cmds = [travel gear steer]
         if (t<0) || (v<0) || (u<0)
@@ -102,7 +102,7 @@ function path3(states)
 
         cost = abs(t)+abs(u)+abs(v)
         travel = [t,u,v]
-        steer = [1,-1,1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,-1,1] #1 means left, 0 means straight, -1 means right
         gear = [1,-1,1] # 1 means forward, -1 means backward
         cmds = [travel gear steer]
         if (t<0) || (v<0) || (u<0)
@@ -131,7 +131,7 @@ function path4(states)
 
         cost = abs(t)+abs(u)+abs(v)
         travel = [t,u,v]
-        steer = [1,-1,1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,-1,1] #1 means left, 0 means straight, -1 means right
         gear = [1,-1,-1]
         cmds = [travel gear steer]
         if (t<0) || (v<0) || (u<0)
@@ -161,7 +161,7 @@ function path5(states)
 
         cost = abs(t)+abs(u)+abs(v)
         travel = [t,u,v]
-        steer = [1,-1,1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,-1,1] #1 means left, 0 means straight, -1 means right
         gear = [1,1,-1]
         cmds = [travel gear steer]
         if (t<0) || (v<0) || (u<0)
@@ -195,7 +195,7 @@ function path6(states)
         end
         cost = abs(t)+2*abs(u)+abs(v)
         travel = [t,u,u,v]
-        steer = [1,-1,1,-1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,-1,1,-1] #1 means left, 0 means straight, -1 means right
         gear = [1,1,-1,-1]
         cmds = [travel gear steer]
         if (t<0) || (v<0)|| (u<0)
@@ -225,7 +225,7 @@ function path7(states)
 
         cost = abs(t)+2*abs(u)+abs(v)
         travel = [t,u,u,v]
-        steer = [1,-1,1,-1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,-1,1,-1] #1 means left, 0 means straight, -1 means right
         gear = [1,-1,-1,1]
         cmds = [travel gear steer]
 
@@ -253,7 +253,7 @@ function path8(states)
 
         cost = abs(t)+ pi/2+abs(u)+abs(v)
         travel = [t,pi/2,u,v]
-        steer = [1,-1,0,1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,-1,0,1] #1 means left, 0 means straight, -1 means right
         gear = [1,-1,-1,-1]
         cmds = [travel gear steer]
 
@@ -281,7 +281,7 @@ function path9(states)
 
         cost = abs(t)+ abs(u) + pi/2 +abs(v)
         travel = [t,u,pi/2,v]
-        steer = [1,0,-1,1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,0,-1,1] #1 means left, 0 means straight, -1 means right
         gear = [1,1,1,-1]
         cmds = [travel gear steer]
 
@@ -308,7 +308,7 @@ function path10(states)
 
         cost = abs(t)+ abs(u) + pi/2 +abs(v)
         travel = [t,pi/2,u,v]
-        steer = [1,-1,0,-1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,-1,0,-1] #1 means left, 0 means straight, -1 means right
         gear = [1,-1,-1,-1]
         cmds = [travel gear steer]
 
@@ -336,7 +336,7 @@ function path11(states)
 
         cost = abs(t)+ abs(u) + pi/2 +abs(v)
         travel = [t,u,pi/2,v]
-        steer = [1,0,1,-1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,0,1,-1] #1 means left, 0 means straight, -1 means right
         gear = [1,1,1,-1]
         cmds = [travel gear steer]
 
@@ -365,7 +365,7 @@ function path12(states)
 
         cost = abs(t)+ pi/2 + abs(u) + pi/2 +abs(v)
         travel = [t,pi/2,u,pi/2,v]
-        steer = [1,-1,0,1,-1] #1 means left, 0 mean straight, -1 mean right
+        steer = [1,-1,0,1,-1] #1 means left, 0 means straight, -1 means right
         gear = [1,-1,-1,-1,1]
         cmds = [travel gear steer]
 
@@ -398,7 +398,9 @@ function timeflip(fcn, states)
     return cmds, cost
 end
 
-function reverse(fcn, states)
+function timeflip_reflect(fcn, states)
+    # timeflip + reflect: (x, y, ψ) -> (-x, -y, ψ)
+    # (named so that it does not shadow Julia's built-in Base.reverse)
     states_reverse = deepcopy(states)
     states_reverse[1] = -states_reverse[1]
     states_reverse[2] = -states_reverse[2]
@@ -408,62 +410,50 @@ function reverse(fcn, states)
     return cmds, cost
 end
 
-function createPath(cmds)
-    states = [0, 0, 0]
-    steps = 100
-    cmd_idx = 0
-    for i in 1:size(cmds, 1)
-        if cmds[i, 2] == 0
-            break
-        end
-        cmd_idx = cmd_idx + 1
+function arc_step(states, gear, κ, ds)
+    # Exact pose after traveling an arc length ds (>= 0) in direction gear (+1/-1) with curvature κ.
+    # The heading change is gear*κ*ds, exactly as in simCarModel, but positions are integrated in closed form.
+    x, y, ψ = states[1], states[2], states[3]
+    s = gear*ds
+    if abs(κ) < 1e-12
+        return [x + s*cos(ψ), y + s*sin(ψ), ψ]
+    else
+        ψn = ψ + κ*s
+        return [x + (sin(ψn) - sin(ψ))/κ, y - (cos(ψn) - cos(ψ))/κ, ψn]
     end
-    path = zeros(3, cmd_idx*steps + 1)
-    path[:,1] = states
+end
 
-    count = 2
-    for i in 1:cmd_idx
-        Δt = abs(cmds[i,1])/steps
-        for k = 1:steps
-            ctrls = cmds[i, 2:3]
-            dstates = simCarModel(states, ctrls)  
-            dstates[1:2] = dstates[1:2]        
-            states = states + dstates*Δt
-            path[:, count] = states
-            count = count + 1
+function createActPath(init_st, minR, cmds; ds_max = 0.02, return_gear = false)
+    # Samples the Reeds-Shepp path given by cmds (rows: [travel gear steer], travel in units of minR)
+    # starting from init_st, with at most ds_max [m] between samples.
+    # Zero-length segments are skipped so that the path has no repeated points.
+    states = Float64.(vec(init_st))
+    pts = [states]
+    gears = Float64[]
+    for i in 1:size(cmds, 1)
+        cmds[i, 2] == 0 && break                # unused rows are all zero
+        len = abs(cmds[i, 1]*minR)              # segment length in meters
+        len < 1e-9 && continue
+        # A negative minR mirrors the path through the start point (as the old Euler version did):
+        # this is the same as driving with the opposite gear and curvature steer/minR.
+        gear = cmds[i, 2]*sign(minR)
+        κ = cmds[i, 3]/minR
+        n = max(1, ceil(Int, len/ds_max))
+        for k in 1:n
+            states = arc_step(states, gear, κ, len/n)
+            push!(pts, states)
+            push!(gears, gear)
         end
+    end
+    path = reduce(hcat, pts)
+    if return_gear
+        return path, [isempty(gears) ? 1.0 : gears[1]; gears]   # one gear per column of path
     end
     return path
 end
 
+createPath(cmds) = createActPath([0.0, 0.0, 0.0], 1.0, cmds)
 
-function createActPath(init_st, minR, cmds)
-    states = vec(init_st)
-    steps = 100
-    cmd_idx = 0
-    for i in 1:size(cmds, 1)
-        if cmds[i, 2] == 0
-            break
-        end
-        cmd_idx = cmd_idx + 1
-    end
-    path = zeros(3, cmd_idx*steps + 1)
-    path[:,1] = states
-
-    count = 2
-    for i in 1:cmd_idx
-        Δt = abs(cmds[i,1])/steps
-        for k = 1:steps
-            ctrls = cmds[i, 2:3]
-            dstates = simCarModel(states, ctrls)  
-            dstates[1:2] = dstates[1:2]*minR          
-            states = states + dstates*Δt
-            path[:, count] = states
-            count = count + 1
-        end
-    end
-    return path
-end
 
 function allpath(states)
     res_cmds = zeros(5,3,48)
@@ -495,7 +485,7 @@ function allpath(states)
         end
         res_cost[(fcn_idx-1)*4+3] = cost
 
-        cmds, cost = reverse(fcn_list[fcn_idx], states)
+        cmds, cost = timeflip_reflect(fcn_list[fcn_idx], states)
         row = size(cmds, 1)
         col = size(cmds, 2)
         if cost <Inf

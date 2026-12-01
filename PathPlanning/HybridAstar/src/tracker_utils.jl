@@ -51,12 +51,12 @@ function PlotVehicleDetailed(h, veh_block, sa)
     veh_boundary = GetRectanglePts([veh_x, veh_y, veh_ψ, veh_l/2, veh_w/2])
     tire_w = 0.1
     tire_l = 0.2
-    # in Get rectangle 3=>LowerRight(right tire), 4=>UpperRight(left tire)
+    # in GetRectanglePts, 3=>LowerRight (right tire), 4=>UpperRight (left tire)
     tire_left_block = [veh_boundary[1, 4], veh_boundary[2, 4], veh_ψ+sa, tire_l, tire_w ]
     tire_left_boundary = GetRectanglePts(tire_left_block)
     tire_right_block = [veh_boundary[1, 3], veh_boundary[2, 3], veh_ψ+sa, tire_l, tire_w ]
     tire_right_boundary = GetRectanglePts(tire_right_block)
-    # in Get rectangle 1=>UpperLeft(rear left tire), 2=>Lowerleft(rear right tire)
+    # in GetRectanglePts, 1=>UpperLeft (rear left tire), 2=>LowerLeft (rear right tire)
     tire_rleft_block = [veh_boundary[1, 1], veh_boundary[2, 1], veh_ψ, tire_l, tire_w ]
     tire_rleft_boundary = GetRectanglePts(tire_rleft_block)
     tire_rright_block = [veh_boundary[1, 2], veh_boundary[2, 2], veh_ψ, tire_l, tire_w ]
